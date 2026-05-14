@@ -1,0 +1,12 @@
+# Binary
+/gotodo
+gotodo.exe
+dist/
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
