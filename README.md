@@ -1,100 +1,61 @@
-# ✓ gotodo
+# gotodo
 
-A fast, minimal TUI todo app built with [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Lip Gloss](https://github.com/charmbracelet/lipgloss).
+A todo list that lives in your terminal. Written in Go with
+[Bubble Tea](https://github.com/charmbracelet/bubbletea), so it follows the Elm
+architecture: one immutable model, messages in, new model out.
 
-## Features
+Todos have three priority levels and can be sorted by creation time, priority or done
+state, in either direction. Deleting something doesn't lose it — deleted items go to a
+separate list you can restore from, until you remove them for good.
 
-- Add, complete, and delete todos
-- Three priority levels (low / med / high)
-- Deleted list view with permanent removal
-- Sorting by created time, priority, or done state (with reverse)
-- Persistent storage in `~/.config/gotodo/todos.json`
-- Deleted items persisted in `~/.config/gotodo/deleted_todos.json`
-- Responsive Lip Gloss UI optimized for medium/small terminal windows
+State lives in `~/.config/gotodo/todos.json`, deleted items in `deleted_todos.json`
+next to it.
 
-## Keybindings
+## Install
 
-| Key | Action |
-|-----|--------|
-| `↑` / `k` | Move up |
-| `↓` / `j` | Move down |
-| `space` / `enter` | Toggle done |
-| `a` | Add todo |
-| `d` | Delete todo |
-| `p` / `P` | Cycle priority forward/backward |
-| `s` then `c/C/p/P/d/D` | Sort combos (normal/reverse) |
-| `t` | Open deleted list |
-| `h` / `?` | Toggle help popup |
-| `q` / `ctrl+c` | Quit |
-
-**In add view:**
-
-| Key | Action |
-|-----|--------|
-| `tab` | Cycle priority |
-| `enter` | Confirm |
-| `esc` | Cancel |
-
-**In deleted view:**
-
-| Key | Action |
-|-----|--------|
-| `↑` / `k` | Move up |
-| `↓` / `j` | Move down |
-| `x` / `d` / `backspace` | Delete permanently |
-| `esc` / `t` | Back to todos |
-
-**Sort combo popup:**
-
-After pressing `s`:
-
-| Combo | Action |
-|------|--------|
-| `s c` | Sort by created time |
-| `s C` | Sort by created time (reverse) |
-| `s p` | Sort by priority |
-| `s P` | Sort by priority (reverse) |
-| `s d` | Sort by done state |
-| `s D` | Sort by done state (reverse) |
-
-**In deleted view:**
-
-| Key | Action |
-|-----|--------|
-| `r` / `u` | Restore selected todo |
-| `x` / `d` / `backspace` | Delete permanently |
-| `esc` / `t` | Back to todos |
-
-## Installation
-
-### From source
-
-Prerequisites: [Go](https://go.dev/doc/install) 1.22 or later.
+Go 1.22 or later:
 
 ```bash
 git clone https://github.com/IovAnto/gotodo.git
 cd gotodo
-go mod tidy
 go install ./cmd/gotodo
 ```
 
-### From release
+## Keys
 
-Download the binary for your platform from the [Releases](../../releases) page.
+| Key | Action |
+|-----|--------|
+| `↑` `k` / `↓` `j` | Move |
+| `space` / `enter` | Toggle done |
+| `a` | Add |
+| `d` | Delete (goes to the deleted list) |
+| `p` / `P` | Cycle priority forward / backward |
+| `t` | Open the deleted list |
+| `h` / `?` | Help |
+| `q` / `ctrl+c` | Quit |
+
+Sorting is a two-key combo: press `s`, then one of `c` (created), `p` (priority) or
+`d` (done). The uppercase letter reverses the order — `s C`, `s P`, `s D`.
+
+While adding: `tab` cycles priority, `enter` confirms, `esc` cancels.
+
+In the deleted list: `r` or `u` restores, `x` removes permanently, `esc` goes back.
 
 ## Development
 
 ```bash
-go mod tidy       # download dependencies
-go run ./cmd/gotodo   # run without installing
-go build ./...    # build
-go vet ./...      # lint
-go test ./...     # test
+go run ./cmd/gotodo
+go vet ./...
+go test ./...
 ```
 
-## Stack
+## Built with
 
-- [Bubble Tea](https://github.com/charmbracelet/bubbletea) — TUI framework (Elm architecture)
-- [Lip Gloss](https://github.com/charmbracelet/lipgloss) — terminal styling
-- [Bubbles](https://github.com/charmbracelet/bubbles) — textinput component
-- [google/uuid](https://github.com/google/uuid) — todo IDs
+[Bubble Tea](https://github.com/charmbracelet/bubbletea) ·
+[Lip Gloss](https://github.com/charmbracelet/lipgloss) ·
+[Bubbles](https://github.com/charmbracelet/bubbles) ·
+[google/uuid](https://github.com/google/uuid)
+
+## License
+
+MIT
