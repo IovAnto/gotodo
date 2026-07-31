@@ -13,7 +13,7 @@ next to it.
 
 ## Install
 
-Go 1.22 or later:
+Go 1.26.2 or later, as declared in `go.mod`:
 
 ```bash
 git clone https://github.com/IovAnto/gotodo.git
